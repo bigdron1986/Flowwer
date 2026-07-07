@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цветы Ирины · Букеты на заказ в Ишиме</title>
+  <meta name="description" content="Авторские букеты на заказ в Ишиме. Свадебные композиции, букеты на дни рождения и поводы. Собираю с душой из свежих цветов." />
+  <meta name="keywords" content="цветы Ишим, букеты на заказ, авторские букеты, свадебные букеты, доставка цветов Ишим, флорист Ишим" />
+  <meta name="author" content="Ирина — флорист в Ишиме" />
+  <link rel="canonical" href="index.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C9.4 2 4 7.4 4 14c0 6.6 5.4 12 12 12s12-5.4 12-12c0-6.6-5.4-12-12-12z' fill='%23A8472A'/%3E%3Cpath d='M16 6c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8z' fill='%23F5F0E8'/%3E%3Cpath d='M16 16l-4-4h8z' fill='%235C7E4F'/%3E%3Ccircle cx='16' cy='12' r='2' fill='%23C9A96A'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Facebook / VK -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="index.html" />
+  <meta property="og:title" content="Цветы Ирины · Букеты на заказ в Ишиме" />
+  <meta property="og:description" content="Авторские букеты из свежих цветов. Свадебные композиции, букеты на дни рождения и без повода. Собираю с душой в Ишиме." />
+  <meta property="og:image" content="images/bouquet-hero.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Цветы Ирины · Букеты на заказ в Ишиме" />
+  <meta name="twitter:description" content="Авторские букеты из свежих цветов. Доставка по Ишиму." />
+  <meta name="twitter:image" content="images/bouquet-hero.jpg" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Цветы Ирины",
+    "description": "Авторские букеты на заказ в Ишиме. Свадебные композиции и букеты на любой повод.",
+    "url": "index.html",
+    "telephone": "+79199316852",
+    "image": "images/bouquet-hero.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ишим",
+      "addressRegion": "Тюменская область",
+      "addressCountry": "RU",
+      "streetAddress": "ул. Карла Маркса, 67"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "16:00" }
+    ],
+    "priceRange": "₽₽"
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Шрифты: Fraunces (характерный сериф), Inter (текст), Caveat (рукописный акцент) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Preload critical assets -->
+  <link rel="preload" href="images/bouquet-hero.jpg" as="image" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Палитра, извлечённая из реальных фото букетов Ирины
+            kraft:   '#F5F0E8', // крафт-бумага / фон фото
+            kraft2:  '#E8DCC8', // крафт темнее
+            twine:   '#C9A96A', // джутовый шпагат
+            clay:    '#A8472A', // ржавая роза / терракота (осенние букеты)
+            berry:   '#6D2E3A', // бордово-ягодный
+            sage:    '#5C7E4F', // листва
+            sageDk:  '#3F5A37', // листва глубже
+            blush:   '#E0B0B0', // румянец / пастельный розовый
+            ink:     '#3A2E26', // тёплый почти-чёрный для текста
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            body: ['Inter', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #F5F0E8; }
+
+    /* Бургер → крестик */
+    .menu-btn svg line { transition: transform .3s cubic-bezier(.4,0,.2,1), opacity .2s; transform-origin: center; }
+    .menu-btn.active #menuLine1 { transform: translateY(5px) rotate(45deg); }
+    .menu-btn.active #menuLine2 { opacity: 0; }
+    .menu-btn.active #menuLine3 { transform: translateY(-5px) rotate(-45deg); }
+
+    /* Тонкая крафт-текстура фона через SVG-шум */
+    .kraft-texture {
+      background-color: #F5F0E8;
+      background-image:
+        radial-gradient(rgba(168,71,42,0.035) 1px, transparent 1px),
+        radial-gradient(rgba(92,126,79,0.03) 1px, transparent 1px);
+      background-size: 26px 26px, 38px 38px;
+      background-position: 0 0, 13px 19px;
+    }
+
+    /* Сигнатурный элемент: крафт-ярлычок, перевязанный шпагатом */
+    .kraft-tag {
+      position: relative;
+      background: #EFE6D4;
+      border: 1px solid rgba(168,71,42,0.18);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04), inset 0 0 30px rgba(201,169,106,0.10);
+    }
+    .kraft-tag::before {
+      /* дырочка от шпагата вверху ярлычка */
+      content: "";
+      position: absolute;
+      top: 10px; left: 50%;
+      transform: translateX(-50%);
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #F5F0E8;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.25);
+    }
+
+    /* Шпагат — тонкая двойная линия над ярлычком */
+    .twine {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #C9A96A 0, #C9A96A 4px,
+        #B89651 4px, #B89651 8px
+      );
+      height: 3px;
+      opacity: 0.7;
+    }
+
+    /* Появление при скролле */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* Hover на карточках галереи */
+    .gallery-card img { transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+    .gallery-card:hover img { transform: scale(1.05); }
+
+    /* Курсивный Fraunces для акцентов */
+    .display-italic { font-style: italic; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .gallery-card img { transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="kraft-texture text-ink font-body antialiased selection:bg-clay/20">
+
+  <!-- ===================== НАВИГАЦИЯ ===================== -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-kraft/85 border-b border-clay/15">
+    <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 group">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sage">
+          <style>
+            .sw{animation:sw 4s ease-in-out infinite;transform-origin:12px 20px}
+            @keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+          </style>
+          <g class="sw">
+            <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/>
+            <circle cx="12" cy="8" r="2"/>
+            <path d="M12 10v12"/>
+            <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"/>
+            <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"/>
+          </g>
+        </svg>
+        <span class="font-display text-lg tracking-tight">Цветы&nbsp;Ирины</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-ink/75">
+        <a href="#about" class="hover:text-clay transition-colors">Обо мне</a>
+        <a href="#gallery" class="hover:text-clay transition-colors">Работы</a>
+        <a href="#occasions" class="hover:text-clay transition-colors">Поводы</a>
+        <a href="#order" class="hover:text-clay transition-colors">Как заказать</a>
+        <a href="#reviews" class="hover:text-clay transition-colors">Отзывы</a>
+        <a href="#location" class="hover:text-clay transition-colors">Где я</a>
+      </div>
+      <a href="#order" class="hidden sm:inline-flex items-center gap-2 bg-clay text-kraft px-4 py-2 rounded-full text-sm font-medium hover:bg-berry transition-colors">
+        Заказать букет
+      </a>
+      <!-- мобильное меню-бургер -->
+      <button id="menuBtn" class="menu-btn md:hidden p-2 -mr-2 text-ink/75 hover:text-clay transition-colors" aria-label="Меню" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line id="menuLine1" x1="4" y1="7" x2="20" y2="7"/>
+          <line id="menuLine2" x1="4" y1="12" x2="20" y2="12"/>
+          <line id="menuLine3" x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ===================== МОБИЛЬНОЕ МЕНЮ (ВЫЕЗЖАЮЩЕЕ) ===================== -->
+  <div id="mobileMenu" class="fixed inset-0 z-40 bg-kraft/98 backdrop-blur-md translate-x-full transition-transform duration-300 md:hidden">
+    <div class="flex flex-col items-center justify-center h-full gap-8 text-xl">
+      <a href="#about" class="font-display text-ink/80 hover:text-clay transition-colors" onclick="closeMenu()">Обо мне</a>
+      <a href="#gallery" class="font-display text-ink/80 hover:text-clay transition-colors" onclick="closeMenu()">Работы</a>
+      <a href="#occasions" class="font-display text-ink/80 hover:text-clay transition-colors" onclick="closeMenu()">Поводы</a>
+      <a href="#order" class="font-display text-ink/80 hover:text-clay transition-colors" onclick="closeMenu()">Как заказать</a>
+      <a href="#reviews" class="font-display text-ink/80 hover:text-clay transition-colors" onclick="closeMenu()">Отзывы</a>
+      <a href="#location" class="font-display text-ink/80 hover:text-clay transition-colors" onclick="closeMenu()">Где я</a>
+      <a href="#order" class="mt-4 bg-clay text-kraft px-8 py-3 rounded-full font-medium hover:bg-berry transition-colors" onclick="closeMenu()">Заказать букет</a>
+    </div>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-16 sm:pb-24 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+      <!-- текст -->
+      <div class="reveal">
+        <p class="font-hand text-2xl text-clay mb-4">с любовью из Ишима</p>
+        <h1 class="font-display font-light text-5xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-tight">
+          Букеты,<br>
+          <span class="display-italic text-clay">собранные</span><br>
+          с душой.
+        </h1>
+        <p class="mt-6 max-w-md text-ink/70 text-lg leading-relaxed">
+          Авторские композиции из свежих цветов для свадеб, праздников и тех моментов, когда хочется сказать важное без слов.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#gallery" class="inline-flex items-center gap-2 bg-clay text-kraft px-6 py-3 rounded-full font-medium hover:bg-berry transition-colors">
+            Смотреть работы
+          </a>
+          <a href="#order" class="inline-flex items-center gap-2 border border-ink/25 px-6 py-3 rounded-full font-medium hover:border-clay hover:text-clay transition-colors">
+            Как заказать
+          </a>
+        </div>
+      </div>
+
+      <!-- главное фото с крафт-ярлычком -->
+      <div class="relative reveal">
+        <div class="relative rounded-[2rem] overflow-hidden rounded-tr-[6rem] shadow-2xl shadow-clay/20">
+          <img src="images/bouquet-hero.jpg" alt="Авторский букет Ирины" class="w-full h-[420px] sm:h-[520px] object-cover" />
+        </div>
+        <!-- крафт-ярлычок поверх фото -->
+        <div class="absolute -bottom-5 -left-3 sm:left-6 kraft-tag rounded-md px-5 pt-7 pb-4 w-44 rotate-[-3deg]">
+          <div class="twine absolute -top-1 left-0 w-full"></div>
+          <p class="font-hand text-xl text-clay leading-none">«Иринин сад»</p>
+          <p class="text-xs text-ink/55 mt-1">розы · гортензия · гипсофила</p>
+          <p class="font-display text-base mt-2">от 3 400 ₽</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ботанический разделитель -->
+    <div class="flex justify-center pb-6 text-sage/50">
+      <svg width="120" height="20" viewBox="0 0 120 20" fill="none">
+        <path d="M2 10h40M78 10h40" stroke="currentColor" stroke-width="1"/>
+        <path d="M60 4c-3 3-3 9 0 12 3-3 3-9 0-12Z" fill="currentColor" fill-opacity="0.5"/>
+        <path d="M60 2v16" stroke="currentColor" stroke-width="1"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== ОБОР МНЕ ===================== -->
+  <section id="about" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+    <div class="grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16 items-center">
+      <div class="reveal">
+        <img src="images/bouquet-autumn-kraft.jpg" alt="Букет в крафт-бумаге" loading="lazy" decoding="async" class="w-full h-80 object-cover rounded-[1.5rem] rounded-bl-[4rem] shadow-xl shadow-clay/15" />
+      </div>
+      <div class="reveal">
+        <p class="font-hand text-2xl text-clay mb-2">здравствуй</p>
+        <h2 class="font-display font-light text-4xl sm:text-5xl leading-tight tracking-tight mb-6">
+          Меня зовут <span class="display-italic">Ирина</span>,<br>
+          и я собираю букеты.
+        </h2>
+        <div class="space-y-4 text-ink/75 leading-relaxed text-lg max-w-xl">
+          <p>
+            Каждый букет я заворачиваю в крафт и перевязываю шпагатом — так живые цветы дышат, а подарок выглядит тепло и по-настоящему. Без пластика и пафоса.
+          </p>
+          <p>
+            Я работаю с местными поставщиками и собираю композиции под конкретный повод, настроение и человека. Поэтому двух одинаковых букетов не бывает.
+          </p>
+        </div>
+
+        <!-- мини-факты -->
+        <div class="mt-8 grid grid-cols-3 gap-4 max-w-md">
+          <div>
+            <p class="font-display text-3xl text-clay">7+</p>
+            <p class="text-xs text-ink/55 mt-1">лет с цветами</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl text-clay">100%</p>
+            <p class="text-xs text-ink/55 mt-1">свежие цветы</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl text-clay">2 ч</p>
+            <p class="text-xs text-ink/55 mt-1">доставка по Ишиму</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ГАЛЕРЕЯ РАБОТ ===================== -->
+  <section id="gallery" class="py-20 sm:py-28 bg-gradient-to-b from-kraft to-kraft2/40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="font-hand text-2xl text-clay mb-2">портфолио</p>
+        <h2 class="font-display font-light text-4xl sm:text-5xl tracking-tight">
+          Каждая работа — <span class="display-italic">своя история</span>
+        </h2>
+        <p class="mt-4 text-ink/65">Несколько букетов из последних. Все собраны вручную из свежих цветов.</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <!-- карточка 1 — баннер во всю ширину -->
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl col-span-2 lg:col-span-4">
+          <img src="images/bouquet-hydrangea-lavender.jpg" alt="Букет с лавандовой гортензией" loading="lazy" decoding="async" class="w-full h-56 sm:h-72 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-xl text-kraft">«Лавандовый полдень»</p>
+            <p class="text-kraft/80 text-sm mt-0.5">гортензия · розы · эвкалипт</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl">
+          <img src="images/bouquet-blush-roses.jpg" alt="Пастельные розы" loading="lazy" decoding="async" class="w-full h-48 sm:h-56 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-lg text-kraft">«Нежность»</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl">
+          <img src="images/bouquet-magenta-roses.jpg" alt="Малиновые розы" loading="lazy" decoding="async" class="w-full h-48 sm:h-56 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-lg text-kraft">«Признание»</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl">
+          <img src="images/bouquet-white-carnations.jpg" alt="Белые гвоздики" loading="lazy" decoding="async" class="w-full h-48 sm:h-56 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-lg text-kraft">«Чистота»</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl">
+          <img src="images/bouquet-garden.jpg" alt="Садовый букет" loading="lazy" decoding="async" class="w-full h-48 sm:h-56 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-lg text-kraft">«Летний сад»</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl">
+          <img src="images/bouquet-detail-1.jpg" alt="Деталь букета" loading="lazy" decoding="async" class="w-full h-48 sm:h-56 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-lg text-kraft">«Осенний»</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl">
+          <img src="images/bouquet-soft.jpg" alt="Нежный букет" loading="lazy" decoding="async" class="w-full h-48 sm:h-56 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-lg text-kraft">«Вдохновение»</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl">
+          <img src="images/bouquet-detail-2.jpg" alt="Деталь букета" loading="lazy" decoding="async" class="w-full h-48 sm:h-56 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-lg text-kraft">«Акцент»</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card reveal group relative overflow-hidden rounded-2xl">
+          <img src="images/bouquet-soft-2.jpg" alt="Нежный букет" loading="lazy" decoding="async" class="w-full h-48 sm:h-56 object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-ink/75 to-transparent">
+            <p class="font-hand text-lg text-kraft">«Мягкость»</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ПОВОДЫ ===================== -->
+  <section id="occasions" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <p class="font-hand text-2xl text-clay mb-2">для каждого случая</p>
+      <h2 class="font-display font-light text-4xl sm:text-5xl tracking-tight">
+        Поводов больше, <span class="display-italic">чем кажется</span>
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- карточка-повод, оформленная как крафт-ярлычок -->
+      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
+        <div class="twine absolute -top-1 left-0 w-full"></div>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+        <h3 class="font-display text-xl mb-2">Свадьбы</h3>
+        <p class="text-sm text-ink/65 leading-relaxed">Свадебные букеты, бутоньерки, оформление залов — в едином стиле с вашим днём.</p>
+      </div>
+
+      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
+        <div class="twine absolute -top-1 left-0 w-full"></div>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
+          <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+          <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+          <path d="M2 21h20" />
+          <path d="M7 8v3" />
+          <path d="M12 8v3" />
+          <path d="M17 8v3" />
+          <path d="M7 4h.01" />
+          <path d="M12 4h.01" />
+          <path d="M17 4h.01" />
+        </svg>
+        <h3 class="font-display text-xl mb-2">Дни рождения</h3>
+        <p class="text-sm text-ink/65 leading-relaxed">Яркие и нежные композиции под характер именинника — от малиновых роз до пастельной гортензии.</p>
+      </div>
+
+      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
+        <div class="twine absolute -top-1 left-0 w-full"></div>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
+          <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v1" />
+          <circle cx="12" cy="8" r="2" />
+          <path d="M12 10v12" />
+          <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" />
+          <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" />
+        </svg>
+        <h3 class="font-display text-xl mb-2">Без повода</h3>
+        <p class="text-sm text-ink/65 leading-relaxed">Иногда лучший повод — просто «подумал о тебе». Соберу букет именно для такого момента.</p>
+      </div>
+
+      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
+        <div class="twine absolute -top-1 left-0 w-full"></div>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
+          <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+          <path d="M20 3v4" />
+          <path d="M22 5h-4" />
+          <path d="M4 17v2" />
+          <path d="M5 18H3" />
+        </svg>
+        <h3 class="font-display text-xl mb-2">8 марта и праздники</h3>
+        <p class="text-sm text-ink/65 leading-relaxed">Принимаю предзаказы заранее, чтобы в праздник всё было готово и без суеты.</p>
+      </div>
+
+      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
+        <div class="twine absolute -top-1 left-0 w-full"></div>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+        </svg>
+        <h3 class="font-display text-xl mb-2">Соболезнования</h3>
+        <p class="text-sm text-ink/65 leading-relaxed">Сдержанные, достойные композиции — с уважением к моменту.</p>
+      </div>
+
+      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
+        <div class="twine absolute -top-1 left-0 w-full"></div>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
+          <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+          <path d="M22 10v6" />
+          <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+        </svg>
+        <h3 class="font-display text-xl mb-2">Выпускные и юбилеи</h3>
+        <p class="text-sm text-ink/65 leading-relaxed">Памятные букеты для важных дат — чтобы запомнились надолго.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ОТЗЫВЫ ===================== -->
+  <section id="reviews" class="py-20 sm:py-28 bg-gradient-to-b from-kraft2/30 to-kraft">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="font-hand text-2xl text-clay mb-2">говорят спасибо</p>
+        <h2 class="font-display font-light text-4xl sm:text-5xl tracking-tight">
+          Отзывы <span class="display-italic text-clay">клиентов</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- отзыв 1 -->
+        <div class="reveal kraft-tag rounded-2xl p-6 pt-10">
+          <div class="twine absolute -top-1 left-0 w-full"></div>
+          <div class="flex items-center gap-1 mb-3 text-clay">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="text-xs text-ink/45 ml-2">5.0</span>
+          </div>
+          <blockquote class="text-sm text-ink/75 leading-relaxed">
+            «Заказывала свадебный букет — получилось невероятно нежно! Ирина помогла подобрать цветы под платье и общую стилистику. Доставили вовремя, цветы свежайшие. Спасибо огромное!»
+          </blockquote>
+          <div class="mt-4 pt-4 border-t border-clay/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-clay/20 flex items-center justify-center text-clay font-display text-sm">А</div>
+            <div>
+              <p class="font-display text-sm">Анастасия</p>
+              <p class="text-xs text-ink/45">свадьба · июнь 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- отзыв 2 -->
+        <div class="reveal kraft-tag rounded-2xl p-6 pt-10">
+          <div class="twine absolute -top-1 left-0 w-full"></div>
+          <div class="flex items-center gap-1 mb-3 text-clay">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="text-xs text-ink/45 ml-2">5.0</span>
+          </div>
+          <blockquote class="text-sm text-ink/75 leading-relaxed">
+            «Брал букет для мамы на день рождения — она была в восторге! Композиция очень гармоничная, крафт-упаковка добавляет душевности. Буду обращаться ещё.»
+          </blockquote>
+          <div class="mt-4 pt-4 border-t border-clay/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-clay/20 flex items-center justify-center text-clay font-display text-sm">М</div>
+            <div>
+              <p class="font-display text-sm">Михаил</p>
+              <p class="text-xs text-ink/45">день рождения · май 2026</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- отзыв 3 -->
+        <div class="reveal kraft-tag rounded-2xl p-6 pt-10">
+          <div class="twine absolute -top-1 left-0 w-full"></div>
+          <div class="flex items-center gap-1 mb-3 text-clay">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="text-xs text-ink/45 ml-2">5.0</span>
+          </div>
+          <blockquote class="text-sm text-ink/75 leading-relaxed">
+            «Решил удивить жену без повода — просто так, в будний день. Ирина подобрала потрясающий букет, жену распирало от счастья. Спасибо за такие эмоции!»
+          </blockquote>
+          <div class="mt-4 pt-4 border-t border-clay/10 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-clay/20 flex items-center justify-center text-clay font-display text-sm">Д</div>
+            <div>
+              <p class="font-display text-sm">Дмитрий</p>
+              <p class="text-xs text-ink/45">без повода · апрель 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ссылка на отзывы VK -->
+      <div class="text-center mt-10 reveal">
+        <a href="https://vk.com/topic-185801775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-ink/55 hover:text-clay transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C2.755 0 0 2.755 0 8.316v7.368C0 21.245 2.755 24 8.316 24h7.368C21.245 24 24 21.245 24 15.684V8.316C24 2.755 21.245 0 15.684 0zm3.6 16.771h-1.709c-.528 0-.691-.412-1.601-1.321-.81-.774-1.156-.871-1.354-.871-.28 0-.36.083-.36.498v1.261c0 .355-.111.553-1.02.553-1.488 0-3.133-.92-4.298-2.62-1.643-2.187-2.086-3.816-2.086-4.156 0-.184.081-.356.405-.356h1.704c.388 0 .529.18.683.607.743 1.983 1.992 3.724 2.498 3.724.192 0 .284-.093.284-.605v-2.35c-.062-1.076-.687-1.165-.687-1.552 0-.174.149-.35.394-.35h2.588c.328 0 .447.174.447.558v2.993c0 .33.144.447.237.447.194 0 .388-.117.656-.389 1.036-1.154 1.789-2.93 1.789-2.93.096-.202.284-.374.673-.374h1.704c.487 0 .598.246.487.563-.174.56-1.358 2.634-1.358 2.634-.15.284-.199.423 0 .683.156.227.654.655 1.005 1.054.574.614 1.058 1.208 1.336 1.848.241.56.028.858-.564.858z"/></svg>
+          Все отзывы в VK
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== КАК ЗАКАЗАТЬ ===================== -->
+  <section id="order" class="py-20 sm:py-28 bg-sageDk text-kraft">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-14 reveal">
+        <p class="font-hand text-2xl text-blush mb-2">всё просто</p>
+        <h2 class="font-display font-light text-4xl sm:text-5xl tracking-tight">
+          Как заказать <span class="display-italic text-blush">букет</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-8">
+        <div class="reveal text-center">
+          <div class="font-display text-5xl text-blush/80 mb-3">01</div>
+          <h3 class="font-display text-xl mb-2">Напишите мне</h3>
+          <p class="text-sm text-kraft/70 leading-relaxed">В сообщении расскажите: повод, пожелания по цвету, бюджет и дату. Желательно — за 1–2 дня.</p>
+        </div>
+        <div class="reveal text-center">
+          <div class="font-display text-5xl text-blush/80 mb-3">02</div>
+          <h3 class="font-display text-xl mb-2">Соберу букет</h3>
+          <p class="text-sm text-kraft/70 leading-relaxed">Подберу свежие цветы и соберу композицию. Пришлю фото готового букета перед отправкой.</p>
+        </div>
+        <div class="reveal text-center">
+          <div class="font-display text-5xl text-blush/80 mb-3">03</div>
+          <h3 class="font-display text-xl mb-2">Доставка</h3>
+          <p class="text-sm text-kraft/70 leading-relaxed">Доставлю по Ишиму, обычно в течение 2 часов. Можно забрать самовывозом.</p>
+        </div>
+      </div>
+
+      <!-- CTA блок -->
+      <div class="mt-14 reveal">
+        <div class="kraft-tag rounded-2xl p-8 sm:p-10 text-center bg-kraft text-ink">
+          <div class="twine absolute -top-1 left-0 w-full"></div>
+          <p class="font-hand text-2xl text-clay">готовы заказать?</p>
+          <h3 class="font-display font-light text-3xl sm:text-4xl mt-1 mb-6">Напишите мне в любимой соцсети</h3>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="https://vk.me/id185801775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-clay text-kraft px-6 py-3 rounded-full font-medium hover:bg-berry transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C2.755 0 0 2.755 0 8.316v7.368C0 21.245 2.755 24 8.316 24h7.368C21.245 24 24 21.245 24 15.684V8.316C24 2.755 21.245 0 15.684 0zm3.6 16.771h-1.709c-.528 0-.691-.412-1.601-1.321-.81-.774-1.156-.871-1.354-.871-.28 0-.36.083-.36.498v1.261c0 .355-.111.553-1.02.553-1.488 0-3.133-.92-4.298-2.62-1.643-2.187-2.086-3.816-2.086-4.156 0-.184.081-.356.405-.356h1.704c.388 0 .529.18.683.607.743 1.983 1.992 3.724 2.498 3.724.192 0 .284-.093.284-.605v-2.35c-.062-1.076-.687-1.165-.687-1.552 0-.174.149-.35.394-.35h2.588c.328 0 .447.174.447.558v2.993c0 .33.144.447.237.447.194 0 .388-.117.656-.389 1.036-1.154 1.789-2.93 1.789-2.93.096-.202.284-.374.673-.374h1.704c.487 0 .598.246.487.563-.174.56-1.358 2.634-1.358 2.634-.15.284-.199.423 0 .683.156.227.654.655 1.005 1.054.574.614 1.058 1.208 1.336 1.848.241.56.028.858-.564.858z"/></svg>
+              Написать в VK
+            </a>
+
+          </div>
+          <p class="mt-5 text-sm text-ink/55">Или позвоните: <a href="tel:+79199316852" class="text-clay hover:underline">+7 (919) 931-68-52</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ГДЕ Я НАХОЖУСЬ ===================== -->
+  <section id="location" class="py-20 sm:py-28">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="font-hand text-2xl text-clay mb-2">заходи в гости</p>
+        <h2 class="font-display font-light text-4xl sm:text-5xl tracking-tight">
+          Где я <span class="display-italic text-clay">нахожусь</span>
+        </h2>
+        <p class="mt-4 text-ink/65">Ишим, центр города. Можно заказать с доставкой или забрать самому.</p>
+      </div>
+
+      <div class="grid md:grid-cols-[1fr_auto] gap-8 items-start reveal">
+        <!-- адрес и контакты -->
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 text-clay shrink-0">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <div>
+              <p class="font-display text-lg">Ишим, ул. Карла Маркса, 67</p>
+              <p class="text-sm text-ink/55 mt-0.5">Центральный район, рядом с почтой</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 text-clay shrink-0">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <div>
+              <p class="font-display text-lg">Часы работы</p>
+              <p class="text-sm text-ink/55 mt-0.5">Пн–Сб: 9:00–19:00 · Вс: по договорённости</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 text-clay shrink-0">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+            </svg>
+            <div>
+              <p class="font-display text-lg">Телефон</p>
+              <a href="tel:+79199316852" class="text-sm text-clay hover:underline mt-0.5 block">+7 (919) 931-68-52</a>
+              <p class="text-xs text-ink/45">Работаю по звонку и в мессенджерах</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="https://vk.com/id185801775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-clay text-kraft px-5 py-2.5 rounded-full text-sm font-medium hover:bg-berry transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C2.755 0 0 2.755 0 8.316v7.368C0 21.245 2.755 24 8.316 24h7.368C21.245 24 24 21.245 24 15.684V8.316C24 2.755 21.245 0 15.684 0zm3.6 16.771h-1.709c-.528 0-.691-.412-1.601-1.321-.81-.774-1.156-.871-1.354-.871-.28 0-.36.083-.36.498v1.261c0 .355-.111.553-1.02.553-1.488 0-3.133-.92-4.298-2.62-1.643-2.187-2.086-3.816-2.086-4.156 0-.184.081-.356.405-.356h1.704c.388 0 .529.18.683.607.743 1.983 1.992 3.724 2.498 3.724.192 0 .284-.093.284-.605v-2.35c-.062-1.076-.687-1.165-.687-1.552 0-.174.149-.35.394-.35h2.588c.328 0 .447.174.447.558v2.993c0 .33.144.447.237.447.194 0 .388-.117.656-.389 1.036-1.154 1.789-2.93 1.789-2.93.096-.202.284-.374.673-.374h1.704c.487 0 .598.246.487.563-.174.56-1.358 2.634-1.358 2.634-.15.284-.199.423 0 .683.156.227.654.655 1.005 1.054.574.614 1.058 1.208 1.336 1.848.241.56.028.858-.564.858z"/></svg>
+              VK
+            </a>
+            <a href="https://vk.me/id185801775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-ink/25 px-5 py-2.5 rounded-full text-sm font-medium hover:border-clay hover:text-clay transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C2.755 0 0 2.755 0 8.316v7.368C0 21.245 2.755 24 8.316 24h7.368C21.245 24 24 21.245 24 15.684V8.316C24 2.755 21.245 0 15.684 0zm3.6 16.771h-1.709c-.528 0-.691-.412-1.601-1.321-.81-.774-1.156-.871-1.354-.871-.28 0-.36.083-.36.498v1.261c0 .355-.111.553-1.02.553-1.488 0-3.133-.92-4.298-2.62-1.643-2.187-2.086-3.816-2.086-4.156 0-.184.081-.356.405-.356h1.704c.388 0 .529.18.683.607.743 1.983 1.992 3.724 2.498 3.724.192 0 .284-.093.284-.605v-2.35c-.062-1.076-.687-1.165-.687-1.552 0-.174.149-.35.394-.35h2.588c.328 0 .447.174.447.558v2.993c0 .33.144.447.237.447.194 0 .388-.117.656-.389 1.036-1.154 1.789-2.93 1.789-2.93.096-.202.284-.374.673-.374h1.704c.487 0 .598.246.487.563-.174.56-1.358 2.634-1.358 2.634-.15.284-.199.423 0 .683.156.227.654.655 1.005 1.054.574.614 1.058 1.208 1.336 1.848.241.56.028.858-.564.858z"/></svg>
+              VK
+            </a>
+          </div>
+        </div>
+
+        <!-- Яндекс.Карта -->
+        <div class="w-full md:w-[400px] lg:w-[500px] h-[320px] rounded-2xl overflow-hidden shadow-xl shadow-clay/10">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?ll=69.501669%2C56.110379&z=16&l=map&pt=69.501669%2C56.110379%2Ccomma"
+            width="100%"
+            height="100%"
+            style="border:none;"
+            allowfullscreen="true"
+            title="Ишим, цветы Ирины на карте"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ПОДВАЛ ===================== -->
+  <footer class="bg-ink text-kraft/70 py-10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-sage">
+          <style>
+            .sw{animation:sw 4s ease-in-out infinite;transform-origin:12px 20px}
+            @keyframes sw{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+          </style>
+          <g class="sw">
+            <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/>
+            <circle cx="12" cy="8" r="2"/>
+            <path d="M12 10v12"/>
+            <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"/>
+            <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"/>
+          </g>
+        </svg>
+        <span class="font-display text-kraft">Цветы Ирины</span>
+        <span class="text-kraft/40 text-sm">· Ишим</span>
+      </div>
+      <p class="text-xs text-kraft/40">© 2026 · сделано с любовью и крафт-бумагой</p>
+      <a href="privacy.html" class="text-xs text-kraft/40 hover:text-kraft/70 transition-colors">Политика конфиденциальности</a>
+    </div>
+  </footer>
+
+  <!-- ===================== ПЛАВАЮЩАЯ КНОПКА ЗВОНКА (МОБИЛЬНЫЕ) ===================== -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 md:hidden">
+    <a href="tel:+79199316852" class="bg-sage text-kraft w-14 h-14 rounded-full shadow-xl shadow-sage/40 flex items-center justify-center hover:bg-sageDk transition-all hover:scale-105 active:scale-95" aria-label="Позвонить">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
+      </svg>
+    </a>
+
+  </div>
+
+  <!-- ===================== СКРОЛЛ-АНИМАЦИЯ И МЕНЮ ===================== -->
+  <script>
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(e => e.classList.add('in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(e => io.observe(e));
+    })();
+
+    // Мобильное меню
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function closeMenu() { mobileMenu.classList.add('translate-x-full'); menuBtn.classList.remove('active'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('translate-x-full');
+        menuBtn.classList.toggle('active', !open);
+        menuBtn.setAttribute('aria-expanded', String(!open));
+      });
+    }
+  </script>
+
+  <!-- Yandex.Metrica -->
+  <script>
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    ym(109394666, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true });
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/109394666" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+</body>
+</html>
