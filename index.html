@@ -187,7 +187,7 @@
         <a href="#reviews" class="hover:text-clay transition-colors">Отзывы</a>
         <a href="#location" class="hover:text-clay transition-colors">Где я</a>
       </div>
-      <a href="#order" class="hidden sm:inline-flex items-center gap-2 bg-clay text-kraft px-4 py-2 rounded-full text-sm font-medium hover:bg-berry transition-colors">
+      <a href="#order" class="hidden sm:inline-flex items-center gap-2 bg-clay text-kraft px-4 py-2 rounded-full text-sm font-medium hover:bg-berry hover:scale-[1.03] active:scale-[0.97] transition-all">
         Заказать букет
       </a>
       <!-- мобильное меню-бургер -->
@@ -202,7 +202,7 @@
   </header>
 
   <!-- ===================== МОБИЛЬНОЕ МЕНЮ (ВЫЕЗЖАЮЩЕЕ) ===================== -->
-  <div id="mobileMenu" class="fixed inset-0 z-40 bg-kraft/98 backdrop-blur-md translate-x-full transition-transform duration-300 md:hidden">
+  <div id="mobileMenu" class="fixed inset-0 z-40 bg-kraft translate-x-full transition-transform duration-300 md:hidden">
     <div class="flex flex-col items-center justify-center h-full gap-8 text-xl">
       <a href="#about" class="font-display text-ink/80 hover:text-clay transition-colors" onclick="closeMenu()">Обо мне</a>
       <a href="#gallery" class="font-display text-ink/80 hover:text-clay transition-colors" onclick="closeMenu()">Работы</a>
@@ -229,10 +229,10 @@
           Авторские композиции из свежих цветов для свадеб, праздников и тех моментов, когда хочется сказать важное без слов.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#gallery" class="inline-flex items-center gap-2 bg-clay text-kraft px-6 py-3 rounded-full font-medium hover:bg-berry transition-colors">
+          <a href="#gallery" class="inline-flex items-center gap-2 bg-clay text-kraft px-6 py-3 rounded-full font-medium hover:bg-berry hover:scale-[1.03] active:scale-[0.97] transition-all">
             Смотреть работы
           </a>
-          <a href="#order" class="inline-flex items-center gap-2 border border-ink/25 px-6 py-3 rounded-full font-medium hover:border-clay hover:text-clay transition-colors">
+          <a href="#order" class="inline-flex items-center gap-2 border border-ink/25 px-6 py-3 rounded-full font-medium hover:border-clay hover:text-clay hover:scale-[1.03] active:scale-[0.97] transition-all">
             Как заказать
           </a>
         </div>
@@ -392,18 +392,18 @@
       </h2>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- карточка-повод, оформленная как крафт-ярлычок -->
-      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
-        <div class="twine absolute -top-1 left-0 w-full"></div>
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
-          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- карточка-повод, оформленная как крафт-ярлычок -->
+        <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center ring-1 ring-clay/20 bg-clay/[0.02]">
+          <div class="twine absolute -top-1 left-0 w-full"></div>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
         </svg>
         <h3 class="font-display text-xl mb-2">Свадьбы</h3>
         <p class="text-sm text-ink/65 leading-relaxed">Свадебные букеты, бутоньерки, оформление залов — в едином стиле с вашим днём.</p>
       </div>
 
-      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
+      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center ring-1 ring-clay/20 bg-clay/[0.02]">
         <div class="twine absolute -top-1 left-0 w-full"></div>
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
           <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
@@ -420,10 +420,10 @@
         <p class="text-sm text-ink/65 leading-relaxed">Яркие и нежные композиции под характер именинника — от малиновых роз до пастельной гортензии.</p>
       </div>
 
-      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center">
+      <div class="reveal kraft-tag rounded-xl p-6 pt-10 text-center ring-1 ring-clay/20 bg-clay/[0.02]">
         <div class="twine absolute -top-1 left-0 w-full"></div>
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="block mx-auto mb-3 text-clay">
-          <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v1" />
+          <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" />
           <circle cx="12" cy="8" r="2" />
           <path d="M12 10v12" />
           <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" />
@@ -570,18 +570,19 @@
         </h2>
       </div>
 
-      <div class="grid sm:grid-cols-3 gap-8">
-        <div class="reveal text-center">
+      <div class="grid sm:grid-cols-3 gap-8 relative">
+        <div class="hidden sm:block absolute top-12 left-[calc(16.66%+1rem)] right-[calc(16.66%+1rem)] h-[1px] bg-gradient-to-r from-transparent via-blush/30 to-transparent"></div>
+        <div class="reveal text-center relative">
           <div class="font-display text-5xl text-blush/80 mb-3">01</div>
           <h3 class="font-display text-xl mb-2">Напишите мне</h3>
           <p class="text-sm text-kraft/70 leading-relaxed">В сообщении расскажите: повод, пожелания по цвету, бюджет и дату. Желательно — за 1–2 дня.</p>
         </div>
-        <div class="reveal text-center">
+        <div class="reveal text-center relative">
           <div class="font-display text-5xl text-blush/80 mb-3">02</div>
           <h3 class="font-display text-xl mb-2">Соберу букет</h3>
           <p class="text-sm text-kraft/70 leading-relaxed">Подберу свежие цветы и соберу композицию. Пришлю фото готового букета перед отправкой.</p>
         </div>
-        <div class="reveal text-center">
+        <div class="reveal text-center relative">
           <div class="font-display text-5xl text-blush/80 mb-3">03</div>
           <h3 class="font-display text-xl mb-2">Доставка</h3>
           <p class="text-sm text-kraft/70 leading-relaxed">Доставлю по Ишиму, обычно в течение 2 часов. Можно забрать самовывозом.</p>
@@ -595,7 +596,7 @@
           <p class="font-hand text-2xl text-clay">готовы заказать?</p>
           <h3 class="font-display font-light text-3xl sm:text-4xl mt-1 mb-6">Напишите мне в любимой соцсети</h3>
           <div class="flex flex-wrap justify-center gap-3">
-            <a href="https://vk.me/id185801775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-clay text-kraft px-6 py-3 rounded-full font-medium hover:bg-berry transition-colors">
+            <a href="https://vk.me/id185801775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-clay text-kraft px-6 py-3 rounded-full font-medium hover:bg-berry hover:scale-[1.03] active:scale-[0.97] transition-all">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C2.755 0 0 2.755 0 8.316v7.368C0 21.245 2.755 24 8.316 24h7.368C21.245 24 24 21.245 24 15.684V8.316C24 2.755 21.245 0 15.684 0zm3.6 16.771h-1.709c-.528 0-.691-.412-1.601-1.321-.81-.774-1.156-.871-1.354-.871-.28 0-.36.083-.36.498v1.261c0 .355-.111.553-1.02.553-1.488 0-3.133-.92-4.298-2.62-1.643-2.187-2.086-3.816-2.086-4.156 0-.184.081-.356.405-.356h1.704c.388 0 .529.18.683.607.743 1.983 1.992 3.724 2.498 3.724.192 0 .284-.093.284-.605v-2.35c-.062-1.076-.687-1.165-.687-1.552 0-.174.149-.35.394-.35h2.588c.328 0 .447.174.447.558v2.993c0 .33.144.447.237.447.194 0 .388-.117.656-.389 1.036-1.154 1.789-2.93 1.789-2.93.096-.202.284-.374.673-.374h1.704c.487 0 .598.246.487.563-.174.56-1.358 2.634-1.358 2.634-.15.284-.199.423 0 .683.156.227.654.655 1.005 1.054.574.614 1.058 1.208 1.336 1.848.241.56.028.858-.564.858z"/></svg>
               Написать в VK
             </a>
@@ -655,7 +656,7 @@
           </div>
 
           <div class="flex flex-wrap gap-3 pt-2">
-            <a href="https://vk.com/id185801775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-clay text-kraft px-5 py-2.5 rounded-full text-sm font-medium hover:bg-berry transition-colors">
+            <a href="https://vk.com/id185801775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-clay text-kraft px-5 py-2.5 rounded-full text-sm font-medium hover:bg-berry hover:scale-[1.03] active:scale-[0.97] transition-all">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C2.755 0 0 2.755 0 8.316v7.368C0 21.245 2.755 24 8.316 24h7.368C21.245 24 24 21.245 24 15.684V8.316C24 2.755 21.245 0 15.684 0zm3.6 16.771h-1.709c-.528 0-.691-.412-1.601-1.321-.81-.774-1.156-.871-1.354-.871-.28 0-.36.083-.36.498v1.261c0 .355-.111.553-1.02.553-1.488 0-3.133-.92-4.298-2.62-1.643-2.187-2.086-3.816-2.086-4.156 0-.184.081-.356.405-.356h1.704c.388 0 .529.18.683.607.743 1.983 1.992 3.724 2.498 3.724.192 0 .284-.093.284-.605v-2.35c-.062-1.076-.687-1.165-.687-1.552 0-.174.149-.35.394-.35h2.588c.328 0 .447.174.447.558v2.993c0 .33.144.447.237.447.194 0 .388-.117.656-.389 1.036-1.154 1.789-2.93 1.789-2.93.096-.202.284-.374.673-.374h1.704c.487 0 .598.246.487.563-.174.56-1.358 2.634-1.358 2.634-.15.284-.199.423 0 .683.156.227.654.655 1.005 1.054.574.614 1.058 1.208 1.336 1.848.241.56.028.858-.564.858z"/></svg>
               VK
             </a>
@@ -709,7 +710,7 @@
 
   <!-- ===================== ПЛАВАЮЩАЯ КНОПКА ЗВОНКА (МОБИЛЬНЫЕ) ===================== -->
   <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 md:hidden">
-    <a href="tel:+79199316852" class="bg-sage text-kraft w-14 h-14 rounded-full shadow-xl shadow-sage/40 flex items-center justify-center hover:bg-sageDk transition-all hover:scale-105 active:scale-95" aria-label="Позвонить">
+    <a href="tel:+79199316852" class="bg-sage text-kraft w-14 h-14 rounded-full shadow-xl shadow-sage/40 flex items-center justify-center hover:bg-sageDk transition-all hover:scale-110 active:scale-90" aria-label="Позвонить">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/>
       </svg>
